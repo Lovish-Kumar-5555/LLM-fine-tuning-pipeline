@@ -1,13 +1,46 @@
+# Python environments and build outputs
 .venv/
+venv/
 *.egg-info/
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-artifacts/
-wandb/
-*.pt
-*.bin
-*.safetensors
+.mypy_cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local caches
 .huggingface/
 .cache/
+wandb/
+
+# Model/training artifacts (large)
+artifacts/
+checkpoints/
+outputs/
+output/
+runs/
+logs/
+
+# Common model and tensor formats
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+
+# Evaluation / run outputs (keep lightweight placeholders/docs)
+results/eval_runs/*
+!results/eval_runs/README.md
+results/ci/*
+!results/ci/.gitkeep
+
+# Optional local env files
+.env
+.env.*
