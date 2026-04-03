@@ -24,7 +24,7 @@ if [[ ! -f "${TASKS_FILE}" ]]; then
   exit 1
 fi
 
-MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-7B}"
+MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-1.5B}"
 MODEL_ARGS="${MODEL_ARGS:-pretrained=${MODEL_PATH},dtype=bfloat16,trust_remote_code=True}"
 
 TASKS="$(

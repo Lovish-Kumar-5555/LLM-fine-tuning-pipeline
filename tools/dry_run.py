@@ -54,9 +54,9 @@ def main() -> int:
         print("Missing recipe_id.", file=sys.stderr)
         return 1
 
-    cfg_sft = root / "configs/train/llamafactory_qwen25_7b_lora_sft.yaml"
-    cfg_dpo = root / "configs/train/llamafactory_qwen25_7b_lora_dpo.yaml"
-    cfg_cpt = root / "configs/train/llamafactory_qwen25_7b_lora_cpt_smoke.yaml"
+    cfg_sft = root / "configs/train/llamafactory_qwen25_15b_lora_sft.yaml"
+    cfg_dpo = root / "configs/train/llamafactory_qwen25_15b_lora_dpo.yaml"
+    cfg_cpt = root / "configs/train/llamafactory_qwen25_15b_lora_cpt_smoke.yaml"
     recipe_cpt = root / "recipes/cpt_smoke.yaml"
     cfg_tasks = root / "configs/eval/lm_eval_tasks.txt"
     exp_reg = root / "experiments" / "registry.yaml"
@@ -71,7 +71,7 @@ def main() -> int:
 
     plan: dict = {
         "stack": "LlamaFactory (SFT + DPO) + lm-evaluation-harness + vLLM",
-        "base_model_default": "Qwen/Qwen2.5-7B",
+        "base_model_default": "Qwen/Qwen2.5-1.5B",
         "recipe_id": recipe.get("recipe_id"),
         "checks": {
             "missing_files": missing,
@@ -90,12 +90,12 @@ def main() -> int:
             {
                 "name": "sft",
                 "script": "scripts/train/sft.sh",
-                "config": "configs/train/llamafactory_qwen25_7b_lora_sft.yaml",
+                "config": "configs/train/llamafactory_qwen25_15b_lora_sft.yaml",
             },
             {
                 "name": "dpo",
                 "script": "scripts/train/dpo.sh",
-                "config": "configs/train/llamafactory_qwen25_7b_lora_dpo.yaml",
+                "config": "configs/train/llamafactory_qwen25_15b_lora_dpo.yaml",
             },
             {
                 "name": "eval",
@@ -116,7 +116,7 @@ def main() -> int:
             {
                 "name": "cpt_smoke_train",
                 "script": "scripts/train/cpt.sh",
-                "config": "configs/train/llamafactory_qwen25_7b_lora_cpt_smoke.yaml",
+                "config": "configs/train/llamafactory_qwen25_15b_lora_cpt_smoke.yaml",
             },
         ],
     }

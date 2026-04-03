@@ -20,7 +20,7 @@ After you have JSON outputs, use [MODEL_OUTCOMES.md](MODEL_OUTCOMES.md) as a **w
 Run the standard harness against the **base** checkpoint:
 
 ```bash
-MODEL_PATH=Qwen/Qwen2.5-7B ./scripts/eval/benchmarks.sh
+MODEL_PATH=Qwen/Qwen2.5-1.5B ./scripts/eval/benchmarks.sh
 cp artifacts/eval/lm_eval_*.json results/eval_runs/baseline.json
 ```
 
@@ -74,7 +74,7 @@ A minimal credible comparison set: **baseline vs default SFT vs default DPO** *p
 Public leaderboards often aggregate **different tasks or shot settings** than `configs/eval/lm_eval_tasks.txt`. Treat them as **context**, not as replacements for your local table.
 
 - Hugging Face Open LLM Leaderboard detail pages (search for your base model name).
-- Official model cards (e.g. [Qwen/Qwen2.5-7B](https://huggingface.co/Qwen/Qwen2.5-7B)).
+- Official model cards (e.g. [Qwen/Qwen2.5-1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B)).
 
 Always cite the **exact leaderboard revision** and disclose any mismatch with your task list.
 

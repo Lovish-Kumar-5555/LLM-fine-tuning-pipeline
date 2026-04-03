@@ -10,10 +10,10 @@ experiments:
   - id: E0-baseline
     description: Base checkpoint before any adapters (merged full weights if comparing to LoRA runs).
     train_stage: none
-    notes: "MODEL_PATH=Qwen/Qwen2.5-7B ./scripts/eval/benchmarks.sh"
+    notes: "MODEL_PATH=Qwen/Qwen2.5-1.5B ./scripts/eval/benchmarks.sh"
 
   - id: E1-sft-default
-    description: Default LoRA SFT recipe (configs/train/llamafactory_qwen25_7b_lora_sft.yaml).
+    description: Default LoRA SFT recipe (configs/train/llamafactory_qwen25_15b_lora_sft.yaml).
     train_stage: sft
     toggles:
       learning_rate: 1.0e-4

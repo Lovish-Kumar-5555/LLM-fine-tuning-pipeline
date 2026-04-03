@@ -15,7 +15,7 @@ This repository is **primarily a post-training stack** (SFT + DPO + evaluation).
 - **Production post-training path** — `scripts/data/prepare.sh`, `scripts/train/sft.sh`, `scripts/train/dpo.sh`.
 - **CPT smoke path** — demonstrates that LlamaFactory `stage: pt` is wired to a **local JSONL corpus** with a proper `dataset_info.json`:
   - `./scripts/data/prepare_cpt_smoke.sh` → `artifacts/cpt_data/*`
-  - `./scripts/train/cpt.sh` → `configs/train/llamafactory_qwen25_7b_lora_cpt_smoke.yaml`
+  - `./scripts/train/cpt.sh` → `configs/train/llamafactory_qwen25_15b_lora_cpt_smoke.yaml`
 
 The smoke corpus defaults to a **WikiText-103 (raw)** slice. It is useful for **pipeline validation**, not for claiming large benchmark gains.
 

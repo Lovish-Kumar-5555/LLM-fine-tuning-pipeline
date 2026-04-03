@@ -52,7 +52,7 @@ This is **not** a new algorithm repo. The defensible narrative is **experimentat
 
 ## Default base model
 
-- **`Qwen/Qwen2.5-7B`** — For another base (e.g. `mistralai/Mistral-7B-v0.3`), edit `model_name_or_path` and the chat **template** in `configs/train/`.
+- **`Qwen/Qwen2.5-1.5B`** — For another base (e.g. `mistralai/Mistral-7B-v0.3`), edit `model_name_or_path` and the chat **template** in `configs/train/`.
 
 ## Reproducibility guarantees
 
@@ -72,7 +72,7 @@ This is **not** a new algorithm repo. The defensible narrative is **experimentat
 Used to validate **LlamaFactory pretrain / CPT** (`stage: pt`) on a **small public text slice** — not a substitute for web-scale CPT.
 
 1. **Prepare CPT bundle** — `./scripts/data/prepare_cpt_smoke.sh` → `artifacts/cpt_data/`
-2. **Train** — `./scripts/train/cpt.sh` → `configs/train/llamafactory_qwen25_7b_lora_cpt_smoke.yaml`
+2. **Train** — `./scripts/train/cpt.sh` → `configs/train/llamafactory_qwen25_15b_lora_cpt_smoke.yaml`
 
 Read [docs/CPT_AND_PRETRAIN.md](docs/CPT_AND_PRETRAIN.md) before claiming production CPT results.
 
@@ -143,7 +143,7 @@ make check
 ### 3) Evaluate (set `MODEL_PATH` to a merged HF folder when using LoRA)
 
 ```bash
-MODEL_PATH=Qwen/Qwen2.5-7B ./scripts/eval/benchmarks.sh
+MODEL_PATH=Qwen/Qwen2.5-1.5B ./scripts/eval/benchmarks.sh
 ```
 
 ### Optional) Retrieval vs RAG first-stage baseline (BEIR)
@@ -165,7 +165,7 @@ pip install -e ".[retrieval]"
 
 | Path | Purpose |
 |------|---------|
-| `configs/train/llamafactory_qwen25_7b_lora_{sft,dpo,cpt_smoke}.yaml` | Default training jobs |
+| `configs/train/llamafactory_qwen25_15b_lora_{sft,dpo,cpt_smoke}.yaml` | Default training jobs |
 | `configs/eval/lm_eval_tasks.txt` | Fixed regression tasks |
 | `recipes/default.yaml` | SFT/DPO HF sources + filters |
 | `recipes/cpt_smoke.yaml` | CPT smoke corpus recipe (WikiText) |

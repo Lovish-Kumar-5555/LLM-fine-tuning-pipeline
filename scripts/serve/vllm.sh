@@ -5,7 +5,7 @@ if [[ $# -ge 1 ]]; then
   MODEL_PATH="$1"
   shift
 else
-  MODEL_PATH="${ROOT}/artifacts/checkpoints/qwen25_7b_lora_dpo"
+  MODEL_PATH="${ROOT}/artifacts/checkpoints/qwen25_15b_lora_dpo"
 fi
 
 if ! command -v vllm >/dev/null 2>&1; then
