@@ -1,6 +1,7 @@
 ### model
-# After SFT, this should point at the LoRA output directory from the SFT stage.
-model_name_or_path: artifacts/checkpoints/qwen25_15b_lora_sft
+# Load the base model config, then continue from the SFT LoRA adapter.
+model_name_or_path: Qwen/Qwen2.5-1.5B
+adapter_name_or_path: artifacts/checkpoints/qwen25_15b_lora_sft
 trust_remote_code: true
 
 ### method
@@ -18,12 +19,12 @@ dataset_dir: artifacts/data
 template: qwen
 cutoff_len: 4096
 preprocessing_num_workers: 8
-dataloader_num_workers: 2
+dataloader_num_workers: 0
 
 ### output
 output_dir: artifacts/checkpoints/qwen25_15b_lora_dpo
 logging_steps: 10
-save_steps: 500
+save_steps: 25
 plot_loss: true
 overwrite_output_dir: true
 save_only_model: false
